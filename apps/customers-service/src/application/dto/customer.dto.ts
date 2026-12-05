@@ -53,6 +53,7 @@ export type CreateCustomerInput = {
   countryId?: string | null;
   departmentId?: string | null;
   municipalityId?: string | null;
+  districtId?: string | null;
   addressComplement?: string | null;
   phone?: string | null;
   email?: string | null;
@@ -140,6 +141,7 @@ export type CustomerResponse = {
   countryId: string;
   departmentId: string | null;
   municipalityId: string | null;
+  districtId: string | null;
   addressComplement: string | null;
   phone: string | null;
   email: string | null;

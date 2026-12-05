@@ -25,6 +25,7 @@ export function toCustomerResponse(customer: CustomerEntity): CustomerResponse {
     countryId: customer.countryId,
     departmentId: customer.departmentId ?? null,
     municipalityId: customer.municipalityId ?? null,
+    districtId: customer.districtId ?? null,
     addressComplement: customer.addressComplement ?? null,
     phone: customer.phone ?? null,
     email: customer.email ?? null,

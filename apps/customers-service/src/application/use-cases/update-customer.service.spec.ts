@@ -22,8 +22,21 @@ import { validatePayload } from '@takumi/common';
 import { updateCustomerSchema } from '../validation/customer.schemas';
 import { UpdateCustomerService } from './update-customer.service';
 import { UpdateCustomerInput } from '../dto/customer.dto';
+import { AddDistrictIdToCustomers1796083200000 } from '../../migrations/1796083200000-AddDistrictIdToCustomers';
+import { QueryRunner } from 'typeorm';
 
 const COMPANY_ID = 'eebaa122-bb48-4cb0-9e45-2310ccf7ce28';
+
+test('district migration targets the same schema as the customer entity', async () => {
+  const query = mock.fn(async (_sql: string) => undefined);
+  const migration = new AddDistrictIdToCustomers1796083200000();
+  await migration.up({ query } as unknown as QueryRunner);
+  assert.equal(
+    query.mock.calls[0].arguments[0],
+    'ALTER TABLE "customers-1"."customers" ADD COLUMN IF NOT EXISTS district_id text',
+  );
+  await assert.rejects(migration.down(), /existing district data/);
+});
 
 function setup() {
   const customer = Object.assign(new CustomerEntity(), {
@@ -66,12 +79,41 @@ test('a scalar PATCH validates against existing fiscal and institutional fields 
   const input = validatePayload(updateCustomerSchema, {
     id: customer.id,
     legalName: 'Nueva alcaldía',
+    districtId: 'Distrito de prueba',
   });
   assert.equal(await service.execute(input, COMPANY_ID), customer);
   assert.deepEqual(repository.update.mock.calls[0].arguments[0], {
     id: customer.id,
     legalName: 'Nueva alcaldía',
+    districtId: 'Distrito de prueba',
   });
+});
+
+test('updating a district saves and returns its catalog code', async () => {
+  const { customer } = setup();
+  const customerRepository = {
+    findOne: mock.fn(async () => customer),
+    save: mock.fn(async (entity: CustomerEntity) => entity),
+  };
+  const companyRepository = { exists: mock.fn(async () => true) };
+  const manager = {
+    getRepository: (entity: unknown) =>
+      entity === CustomerEntity ? customerRepository : companyRepository,
+  };
+  const dataSource = {
+    transaction: async (operation: (value: typeof manager) => unknown) => operation(manager),
+  };
+  const repository = new CustomersRepository(customerRepository as never, dataSource as never);
+  const updateCustomer = new UpdateCustomerService(repository, new CustomerFiscalValidator(), {
+    validate: async () => {},
+  } as unknown as CustomerTaxRoleCatalogValidator);
+  const service = new CustomersService(repository, {} as CreateCustomerService, updateCustomer);
+  repository.findById = async () => customer;
+
+  const response = await service.update({ id: customer.id, districtId: '02' }, COMPANY_ID);
+
+  assert.equal(customerRepository.save.mock.calls[0].arguments[0].districtId, '02');
+  assert.equal(response.districtId, '02');
 });
 
 test('removing the NRC of an existing VAT taxpayer is rejected before persistence', async () => {

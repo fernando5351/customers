@@ -75,6 +75,9 @@ export class CustomerEntity extends BaseAuditEntity {
   @Column({ name: 'municipality_id', type: 'varchar', length: 36, nullable: true })
   municipalityId?: string | null;
 
+  @Column({ name: 'district_id', type: 'text', nullable: true })
+  districtId?: string | null;
+
   @Column({ name: 'address_complement', type: 'varchar', length: 300, nullable: true })
   addressComplement?: string | null;
 

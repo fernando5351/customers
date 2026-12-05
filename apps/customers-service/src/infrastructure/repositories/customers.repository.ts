@@ -82,6 +82,7 @@ export class CustomersRepository {
         countryId: input.countryId ?? 'SV',
         departmentId: emptyToNull(input.departmentId),
         municipalityId: emptyToNull(input.municipalityId),
+        districtId: emptyToNull(input.districtId),
         addressComplement: emptyToNull(input.addressComplement?.trim()),
         phone: emptyToNull(input.phone?.trim()),
         email: emptyToNull(input.email?.trim().toLowerCase()),
@@ -138,6 +139,7 @@ export class CustomersRepository {
       if (input.departmentId !== undefined) customer.departmentId = emptyToNull(input.departmentId);
       if (input.municipalityId !== undefined)
         customer.municipalityId = emptyToNull(input.municipalityId);
+      if (input.districtId !== undefined) customer.districtId = emptyToNull(input.districtId);
       if (input.addressComplement !== undefined)
         customer.addressComplement = emptyToNull(input.addressComplement?.trim());
       if (input.phone !== undefined) customer.phone = emptyToNull(input.phone?.trim());
