@@ -24,7 +24,7 @@ export class TaxRolesService {
 
   async create(payload: CreateTaxRoleInput): Promise<TaxRoleResponse> {
     const input = validatePayload(createTaxRoleSchema, payload, {
-      message: 'Invalid tax role payload',
+      message: 'Revisa los datos del rol fiscal.',
     });
     const taxRole = await this.taxRoles.create(input);
 
@@ -33,12 +33,12 @@ export class TaxRolesService {
 
   async update(payload: UpdateTaxRoleInput): Promise<TaxRoleResponse> {
     const input = validatePayload(updateTaxRoleSchema, payload, {
-      message: 'Invalid tax role update payload',
+      message: 'Revisa los datos que deseas actualizar del rol fiscal.',
     });
     const taxRole = await this.taxRoles.update(input);
 
     if (!taxRole) {
-      throw new NotFoundException(`Tax role ${input.id} was not found`);
+      throw new NotFoundException(`No se encontró el rol fiscal con el identificador ${input.id}.`);
     }
 
     return toTaxRoleCatalogResponse(taxRole);
@@ -46,12 +46,12 @@ export class TaxRolesService {
 
   async findById(payload: GetTaxRoleByIdInput): Promise<TaxRoleResponse> {
     const { id } = validatePayload(getTaxRoleByIdSchema, payload, {
-      message: 'Invalid tax role lookup payload',
+      message: 'Revisa los datos de búsqueda del rol fiscal.',
     });
     const taxRole = await this.taxRoles.findById(id);
 
     if (!taxRole) {
-      throw new NotFoundException(`Tax role ${id} was not found`);
+      throw new NotFoundException(`No se encontró el rol fiscal con el identificador ${id}.`);
     }
 
     return toTaxRoleCatalogResponse(taxRole);
@@ -59,7 +59,7 @@ export class TaxRolesService {
 
   async list(payload: ListTaxRolesInput): Promise<ListTaxRolesResponse> {
     const input = validatePayload(listTaxRolesSchema, payload ?? {}, {
-      message: 'Invalid tax roles list payload',
+      message: 'Revisa los filtros de la lista de roles fiscales.',
     });
     const query = normalizeListInput(input);
     const { data, total } = await this.taxRoles.list(query);

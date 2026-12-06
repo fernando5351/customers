@@ -1,3 +1,4 @@
+import { validationMessage } from './validation-messages';
 import { BadRequestException } from '@nestjs/common';
 import { ObjectSchema } from 'joi';
 
@@ -19,10 +20,10 @@ export function validatePayload<T>(
 
   if (error) {
     throw new BadRequestException({
-      message: options.message ?? 'Invalid payload',
+      message: options.message ?? 'Revisa los datos enviados.',
       details: error.details.map((detail) => ({
         path: detail.path.join('.'),
-        message: detail.message,
+        message: validationMessage(detail),
       })),
     });
   }

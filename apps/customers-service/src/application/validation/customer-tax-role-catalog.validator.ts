@@ -17,7 +17,7 @@ export class CustomerTaxRoleCatalogValidator {
         message: 'Algunos roles fiscales no existen o no están activos.',
         details: missingIds.map((id) => ({
           path: 'taxRoles.taxRoleId',
-          message: `Tax role ${id} was not found or is inactive`,
+          message: `El rol fiscal ${id} no existe o está inactivo.`,
         })),
       });
     }

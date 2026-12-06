@@ -17,7 +17,7 @@ export async function sendRpc<T>(
       timeout(timeoutMs),
       catchError((error) => {
         if (error?.name === 'TimeoutError') {
-          throw new GatewayTimeoutException('Upstream service timeout');
+          throw new GatewayTimeoutException('El servicio tardó demasiado en responder. Inténtalo de nuevo.');
         }
 
         if (error instanceof HttpException) {
@@ -30,7 +30,7 @@ export async function sendRpc<T>(
           throw new HttpException(error?.response ?? error, statusCode);
         }
 
-        throw new ServiceUnavailableException(error?.message ?? 'Upstream service unavailable');
+        throw new ServiceUnavailableException(error?.message ?? 'El servicio no está disponible en este momento. Inténtalo de nuevo más tarde.');
       }),
     ),
   );

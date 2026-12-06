@@ -33,7 +33,7 @@ export class CustomerCompanyContextGuard implements CanActivate {
     const request = context.switchToHttp().getRequest<CustomerRequest>();
     const authorization = request.headers.authorization;
     if (typeof authorization !== 'string' || !authorization.startsWith('Bearer ')) {
-      throw new UnauthorizedException('Unauthorized');
+      throw new UnauthorizedException('Inicia sesión para continuar.');
     }
 
     let payload: AccessTokenPayload;
@@ -42,12 +42,12 @@ export class CustomerCompanyContextGuard implements CanActivate {
         authorization.slice('Bearer '.length),
       );
     } catch {
-      throw new UnauthorizedException('Invalid or expired token');
+      throw new UnauthorizedException('La sesión no es válida o ha vencido. Inicia sesión de nuevo.');
     }
 
     const principal = payload.principal;
     if (!payload.sub || !principal?.userId || !Array.isArray(principal.companyIds)) {
-      throw new UnauthorizedException('Token needs refresh');
+      throw new UnauthorizedException('Actualiza tu sesión para continuar.');
     }
 
     const headerCompanyId = this.firstString(request.headers['x-company-context']);

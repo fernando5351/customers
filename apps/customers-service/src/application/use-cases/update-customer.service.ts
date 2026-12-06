@@ -20,7 +20,7 @@ export class UpdateCustomerService {
     }
 
     const existing = await this.customers.findById(input.id, companyId);
-    if (!existing) throw new NotFoundException(`Customer ${input.id} was not found`);
+    if (!existing) throw new NotFoundException(`No se encontró el cliente con el identificador ${input.id}.`);
 
     // PATCH rules must be checked against the resulting customer, including omitted fields.
     const candidate: CreateCustomerInput = { ...toCustomerResponse(existing), ...input };
@@ -32,7 +32,7 @@ export class UpdateCustomerService {
     );
 
     const updated = await this.customers.update(input, companyId);
-    if (!updated) throw new NotFoundException(`Customer ${input.id} was not found`);
+    if (!updated) throw new NotFoundException(`No se encontró el cliente con el identificador ${input.id}.`);
     return updated;
   }
 }

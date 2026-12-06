@@ -16,7 +16,7 @@ export class InternalApiKeyGuard implements CanActivate {
   canActivate(context: ExecutionContext): boolean {
     const expected = process.env.INTERNAL_API_KEY;
     if (!expected) {
-      throw new ServiceUnavailableException('Internal API key is not configured.');
+      throw new ServiceUnavailableException('No se ha configurado el acceso al servicio interno.');
     }
 
     const request = context.switchToHttp().getRequest<InternalRequest>();
@@ -27,7 +27,7 @@ export class InternalApiKeyGuard implements CanActivate {
       provided.length !== expected.length ||
       !timingSafeEqual(Buffer.from(provided), Buffer.from(expected))
     ) {
-      throw new UnauthorizedException('Unauthorized');
+      throw new UnauthorizedException('Inicia sesión para continuar.');
     }
 
     return true;

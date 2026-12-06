@@ -69,7 +69,7 @@ export class CustomersRepository {
           existing.id,
           companyId,
         );
-        if (!linked) throw new Error(`Customer ${existing.id} was not found after linking`);
+        if (!linked) throw new Error(`No se pudo consultar el cliente ${existing.id} después de vincularlo.`);
         return linked;
       }
 
@@ -99,7 +99,7 @@ export class CustomersRepository {
       const created = await this.loadCustomerForCompany(customerRepository, saved.id, companyId);
 
       if (!created) {
-        throw new Error(`Customer ${saved.id} was not found after persistence`);
+        throw new Error(`No se pudo consultar el cliente ${saved.id} después de guardarlo.`);
       }
 
       return created;
@@ -222,7 +222,7 @@ export class CustomersRepository {
     const customer = await this.findById(id, companyId);
 
     if (!customer) {
-      throw new Error(`Customer ${id} was not found after persistence`);
+      throw new Error(`No se pudo consultar el cliente ${id} después de guardarlo.`);
     }
 
     return customer;

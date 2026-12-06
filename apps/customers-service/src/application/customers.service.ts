@@ -46,7 +46,7 @@ export class CustomersService {
   ): Promise<CustomerResponse> {
     const companyId = this.resolveCompanyContext(companyContextId);
     const input = validatePayload(createCustomerSchema, payload, {
-      message: 'Invalid customer payload',
+      message: 'Revisa los datos del cliente.',
     });
 
     const customer = await this.createCustomer.execute(input, companyId);
@@ -60,12 +60,12 @@ export class CustomersService {
   ): Promise<CustomerResponse> {
     const companyId = this.resolveCompanyContext(companyContextId);
     const { id } = validatePayload(getCustomerByIdSchema, payload, {
-      message: 'Invalid customer lookup payload',
+      message: 'Revisa los datos de búsqueda del cliente.',
     });
     const customer = await this.customers.findById(id, companyId);
 
     if (!customer) {
-      throw new NotFoundException(`Customer ${id} was not found`);
+      throw new NotFoundException(`No se encontró el cliente con el identificador ${id}.`);
     }
 
     return toCustomerResponse(customer);
@@ -73,12 +73,12 @@ export class CustomersService {
 
   async findByIdInternal(payload: GetCustomerByIdInput): Promise<CustomerResponse> {
     const { id } = validatePayload(getCustomerByIdSchema, payload, {
-      message: 'Invalid customer lookup payload',
+      message: 'Revisa los datos de búsqueda del cliente.',
     });
     const customer = await this.customers.findByIdInternal(id);
 
     if (!customer) {
-      throw new NotFoundException(`Customer ${id} was not found`);
+      throw new NotFoundException(`No se encontró el cliente con el identificador ${id}.`);
     }
 
     return toCustomerResponse(customer);
@@ -90,7 +90,7 @@ export class CustomersService {
   ): Promise<CustomerResponse> {
     const companyId = this.resolveCompanyContext(companyContextId);
     const input = validatePayload(updateCustomerSchema, payload, {
-      message: 'Invalid customer update payload',
+      message: 'Revisa los datos que deseas actualizar del cliente.',
     });
 
     const customer = await this.updateCustomer.execute(input, companyId);
@@ -107,7 +107,7 @@ export class CustomersService {
       listCustomersSchema,
       { ...payload, companyId },
       {
-        message: 'Invalid customers list payload',
+        message: 'Revisa los filtros de la lista de clientes.',
       },
     );
     const query = normalizeListInput(input);

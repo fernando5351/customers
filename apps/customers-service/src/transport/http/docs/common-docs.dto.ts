@@ -9,7 +9,7 @@ export class ValidationErrorDetailDto {
 }
 
 export class BadRequestErrorResponseDto {
-  @ApiProperty({ example: 'Invalid customer payload' })
+  @ApiProperty({ example: 'Revisa los datos del cliente.' })
   message: string;
 
   @ApiProperty({ type: () => [ValidationErrorDetailDto] })
