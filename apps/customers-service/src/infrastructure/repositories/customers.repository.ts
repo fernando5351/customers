@@ -237,7 +237,7 @@ export class CustomersRepository {
       .leftJoinAndSelect('customer.taxProfile', 'taxProfile')
       .leftJoinAndSelect('customer.taxRoles', 'taxRoles')
       .leftJoinAndSelect('taxRoles.taxRole', 'taxRole')
-      .innerJoinAndSelect(
+      .leftJoinAndSelect(
         'customer.companies',
         'companies',
         'companies.companyId = :companyId AND companies.isActive = true AND companies.deletedAt IS NULL',
